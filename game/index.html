@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Clockmaker's Study — Escape Room</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <header id="hud-top">
+    <div id="title-block">
+      <h1>The Clockmaker&rsquo;s Study</h1>
+      <p>Three locks. One hidden clue. Sixty minutes.</p>
+    </div>
+    <div id="timer" title="Time left to escape">60:00</div>
+  </header>
+
+  <div id="locks-bar" aria-label="Locks">
+    <span class="lock-chip" id="chip-keypad" data-done="false">Keypad &middot; door bolt</span>
+    <span class="lock-chip" id="chip-safe" data-done="false">Dial safe &middot; 3 digits</span>
+    <span class="lock-chip" id="chip-key" data-done="false">Brass key &middot; door lock</span>
+  </div>
+
+  <div id="labels"></div>
+  <div id="hover-tip"></div>
+
+  <div id="toast" role="status"></div>
+
+  <footer id="hud-bottom">
+    <div id="inventory" aria-label="Inventory">
+      <span class="inv-label">Inventory</span>
+      <span class="inv-empty" id="inv-empty">Nothing found yet &mdash; click around the room.</span>
+    </div>
+    <button id="hint-btn" type="button" title="A nudge, only when the room has stalled">Hint</button>
+  </footer>
+
+  <div id="panel-root"></div>
+
+  <div id="end-overlay" class="hidden">
+    <div id="end-card">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <p id="end-stats"></p>
+      <button id="restart-btn" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="help-line">Drag to look around &middot; Click objects to inspect them &middot; Esc closes a panel</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
